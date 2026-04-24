@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi Web Guapa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.7);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #38bdf8;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #cbd5f5;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: #38bdf8;
+    }
+
+    main {
+      flex: 1;
+      padding: 4rem 8vw 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      max-width: 32rem;
+      color: #9ca3af;
+      margin-bottom: 1.8rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.8rem 1.6rem;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: white;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 50px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: #38bdf8;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 55%),
+                  rgba(15, 23, 42, 0.95);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #a5b4fc;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid rgba(129, 140, 248, 0.6);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat {
+      flex: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .stat-tag {
+      font-size: 0.7rem;
+      color: #a5b4fc;
+    }
+
+    .timeline {
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item span:first-child {
+      color: #e5e7eb;
+    }
+
+    footer {
+      padding: 1.2rem 8vw 1.8rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(2, 6, 23, 0.95);
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.8rem;
+    }
+
+    footer a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+        padding-top: 3.5rem;
+      }
+
+      header {
+        padding-inline: 6vw;
+      }
+
+      main {
+        padding-inline: 6vw;
+      }
+
+      footer {
+        padding-inline: 6vw;
+        flex-direction: column;
+        gap: 0.6rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">KAWAN STUDIO</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section>
+      <h1 class="hero-title">
+        Diseña tu <span>mundo digital</span><br />
+        con estilo propio.
+      </h1>
+      <p class="hero-subtitle">
+        Una landing moderna, limpia y rápida de modificar. Cambia textos, colores y enlaces
+        y conviértela en tu web.
+      </p>
+
+      <div class="buttons">
+        <button class="btn btn-primary">Empezar ahora</button>
+        <button class="btn btn-ghost">Ver código</button>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill">⚡ Carga rápida</div>
+        <div class="pill">🎨 Diseño minimal</div>
+        <div class="pill">📱 100% responsive</div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="card-badge">Live preview</div>
+      <h2 class="card-title">Panel de proyecto</h2>
+      <p class="card-subtitle">
+        Un ejemplo de tarjeta para mostrar stats, progreso o info de tu proyecto principal.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-label">Progreso</div>
+          <div class="stat-value">78%</div>
+          <div class="stat-tag">Landing casi lista</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Visitas</div>
+          <div class="stat-value">1.2K</div>
+          <div class="stat-tag">Últimos 7 días</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span>Diseño base creado</span>
+          <span>Hoy</span>
+        </div>
+        <div class="timeline-item">
+          <span>Personalizar textos</span>
+          <span>+10 min</span>
+        </div>
+        <div class="timeline-item">
+          <span>Publicar tu web</span>
+          <span>+1 clic</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="contacto">
+    <span>© 2026 Tu Web Guapa. Hecha a mano con HTML + CSS.</span>
+    <div>
+      <a href="#proyectos">Proyectos</a>
+      <a href="mailto:tuemail@ejemplo.com">Email</a>
+    </div>
+  </footer>
+</body>
+</html>
